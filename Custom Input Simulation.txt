@@ -1,0 +1,81 @@
+ [STEP 1] How many courses? (1-10): 3
+
+  Course 1
+    Course name (e.g. CS101): 101
+    Seats (1-200): 5 
+
+  Course 2
+    Course name (e.g. CS101): 102
+    Seats (1-200): 4
+
+  Course 3
+    Course name (e.g. CS101): 103
+    Seats (1-200): 3
+
+  [STEP 2] How many student threads? (1-200): 4  
+  [STEP 3] How many are HIGH-priority (final-year)? (0-4): 2
+  [STEP 4] Max courses each student requests? (1-3): 3
+  [STEP 5] Starting student ID (e.g. 1000): 1001 
+
+  [STEP 6] Student course assignment:
+    1. Assign courses manually (you pick each student's courses)
+    2. Assign courses randomly (system picks)
+    Choice: 1
+
+  Course list for reference:
+    ID 1   = 101  (5 seats)
+    ID 2   = 102  (4 seats)
+    ID 3   = 103  (3 seats)
+
+  Student 1  (ID=1001, HIGH)
+    Course 1/3 (ID 1-3, or 0 to stop): 103
+    Invalid. Must be 1-3.
+    Course 1/3 (ID 1-3, or 0 to stop): 1
+    Course 2/3 (ID 1-3, or 0 to stop): 2
+    Course 3/3 (ID 1-3, or 0 to stop): 3
+  Student 2  (ID=1002, HIGH)
+    Course 1/3 (ID 1-3, or 0 to stop): 3
+    Course 2/3 (ID 1-3, or 0 to stop): 2
+    Course 3/3 (ID 1-3, or 0 to stop): 1
+  Student 3  (ID=1003, NORM)
+    Course 1/3 (ID 1-3, or 0 to stop): 2
+    Course 2/3 (ID 1-3, or 0 to stop): 3
+    Course 3/3 (ID 1-3, or 0 to stop): 1
+  Student 4  (ID=1004, NORM)
+    Course 1/3 (ID 1-3, or 0 to stop): 1
+    Course 2/3 (ID 1-3, or 0 to stop): 2
+    Course 3/3 (ID 1-3, or 0 to stop): 3
+
+  ┌──────────────────────────────────────────────────────────┐
+  │ CONFIGURATION SUMMARY                                    │
+  ├──────────────────────────────────────────────────────────┤
+    Courses        : 3
+    Total Students : 4
+    HIGH Priority  : 2 (final-year)
+    LOW  Priority  : 2 (normal)
+    Courses/Student: 1–3
+    Assignment     : Manual
+  ├──────────────────────────────────────────────────────────┤
+    Course List:
+    101     5 seats
+    102     4 seats
+    103     3 seats
+  └──────────────────────────────────────────────────────────┘
+
+  Press ENTER to launch simulation... 
+[21:35:55.514] INFO    Simulation starting: 4 students, 3 courses, max 5 courses/student
+[21:35:55.522] INFO    Registration Manager started | TID: 127597012178752
+[21:35:55.523] SUCCESS Student 1004 | 101                      | Prio: NORM | Seats Left: 4
+[21:35:55.523] SUCCESS Student 1004 | 102                      | Prio: NORM | Seats Left: 2
+[21:35:55.523] SUCCESS Student 1004 | 103                      | Prio: NORM | Seats Left: 1
+[21:35:55.523] SUCCESS Student 1003 | 102                      | Prio: NORM | Seats Left: 3
+[21:35:55.525] SUCCESS Student 1003 | 103                      | Prio: NORM | Seats Left: 0
+[21:35:55.525] SUCCESS Student 1003 | 101                      | Prio: NORM | Seats Left: 2
+[21:35:55.523] SUCCESS Student 1001 | 101                      | Prio: HIGH | Seats Left: 3
+[21:35:55.523] SUCCESS Student 1002 | 103                      | Prio: HIGH | Seats Left: 2
+[21:35:55.525] SUCCESS Student 1002 | 102                      | Prio: HIGH | Seats Left: 1
+[21:35:55.525] SUCCESS Student 1002 | 101                      | Prio: HIGH | Seats Left: 1
+[21:35:55.525] SUCCESS Student 1001 | 102                      | Prio: HIGH | Seats Left: 0
+[21:35:55.525] FAILED  Student 1001 | 103                      | Prio: HIGH | No seats available
+[21:35:55.525] INFO    All student threads joined. Signalling manager to terminate.
+[21:35:55.525] INFO    Registration Manager: queue empty and all students done.

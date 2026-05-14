@@ -1,0 +1,321 @@
+  ╔═══════════════════════════════════════════════════════════════╗
+  ║  MANDATORY TEST SCENARIO  —  Section 13                       ║
+  ╚═══════════════════════════════════════════════════════════════╝
+  CS101: 2 seats  |  CS102: 1 seat  |  CS103: 3 seats
+  10 student threads — 3 final-year (HIGH) / 7 normal (LOW)
+
+  Available Courses:
+    ID  │  Name    │  Seats  
+  ──────┼──────────┼─────────
+    1   │  CS101   │  2      
+    2   │  CS102   │  1      
+    3   │  CS103   │  3      
+
+  Students: 10 total  (3 final-year (HIGH) / 7 normal (LOW))
+
+[21:37:42.719] INFO    Simulation starting: 10 students, 3 courses, max 5 courses/student
+[21:37:42.729] INFO    Registration Manager started | TID: 127597012178752
+[21:37:42.729] SUCCESS Student 1009 | CS102                  | Prio: NORM | Seats Left: 0
+[21:37:42.729] SUCCESS Student 1009 | CS101                  | Prio: NORM | Seats Left: 1
+[21:37:42.730] SUCCESS Student 1005 | CS103                  | Prio: NORM | Seats Left: 1
+[21:37:42.729] FAILED  Student 1004 | CS101                  | Prio: NORM | No seats available
+[21:37:42.729] FAILED  Student 1006 | CS101                  | Prio: NORM | No seats available
+[21:37:42.730] FAILED  Student 1006 | CS102                  | Prio: NORM | No seats available
+[21:37:42.729] SUCCESS Student 1007 | CS101                  | Prio: NORM | Seats Left: 0
+[21:37:42.731] FAILED  Student 1007 | CS103                  | Prio: NORM | No seats available
+[21:37:42.730] FAILED  Student 1003 | CS101                  | Prio: NORM | No seats available
+[21:37:42.731] FAILED  Student 1003 | CS102                  | Prio: NORM | No seats available
+[21:37:42.730] FAILED  Student 1001 | CS102                  | Prio: HIGH | No seats available
+[21:37:42.729] SUCCESS Student 1008 | CS103                  | Prio: NORM | Seats Left: 2
+[21:37:42.731] FAILED  Student 1008 | CS102                  | Prio: NORM | No seats available
+[21:37:42.731] FAILED  Student 1001 | CS103                  | Prio: HIGH | No seats available
+[21:37:42.730] FAILED  Student 1004 | CS103                  | Prio: NORM | No seats available
+[21:37:42.730] SUCCESS Student 1002 | CS103                  | Prio: HIGH | Seats Left: 0
+[21:37:42.732] FAILED  Student 1002 | CS102                  | Prio: HIGH | No seats available
+[21:37:42.730] FAILED  Student 1000 | CS103                  | Prio: HIGH | No seats available
+[21:37:42.732] FAILED  Student 1000 | CS102                  | Prio: HIGH | No seats available
+[21:37:42.730] FAILED  Student 1005 | CS101                  | Prio: NORM | No seats available
+[21:37:42.733] INFO    All student threads joined. Signalling manager to terminate.
+[21:37:42.733] INFO    Registration Manager: queue empty and all students done.
+Exiting.
+
+  +------------------------------------------------------------------+
+  |             FINAL REGISTRATION SUMMARY                          |
+  +------------------------------------------------------------------+
+  ID   | Course Name                    | Total | Registered | Left | Fill%
+  +------------------------------------------------------------------+
+  1    | CS101                          |     2 |          2 |    0 | 100%
+  2    | CS102                          |     1 |          1 |    0 | 100%
+  3    | CS103                          |     3 |          3 |    0 | 100%
+  +------------------------------------------------------------------+
+  TOTALS: Capacity=6      Registered=6      Available=0
+  +------------------------------------------------------------------+
+
+  +----------------------------------------------------+
+  |        REGISTRATION STATISTICS                    |
+  +----------------------------------------------------+
+  Total Students         : 10
+  Final-Year (HIGH-PRI) : 3
+  Normal   (LOW-PRI )    : 7
+  Total Requests         : 20
+  Successful             : 6
+  Failed                 : 14
+  Success Rate           : 30.0             %
+  +----------------------------------------------------+
+
+  +--------------------------------------------------------------+
+  |                   PRIORITY ANALYSIS                        |
+  +--------------------------------------------------------------+
+  FINAL-YEAR (HIGH) | Requests:    6 | Success:    1 | Rate: 16.7%
+  NORMAL    (LOW )  | Requests:   14 | Success:    5 | Rate: 35.7%
+  +--------------------------------------------------------------+
+
+╔══════════════════════════════════════════════════════╗
+║          CORRECTNESS VERIFICATION                  ║
+╚══════════════════════════════════════════════════════╝
+  ✓ Seat counts non-negative and consistent for all courses
+  ✓ No student enrolled in the same course twice
+  ✓ Deadlock-free: each request holds at most one mutex at a time
+  ✓ All 10 threads created, ran concurrently, and joined cleanly
+  ✓ Starvation prevention: priority aging active (threshold = 2 failed attempts)
+
+  Log saved to: registration.log
+
+
+  ╔═══════════════════════════════════════════════════════════════╗
+  ║  STRESS TEST SCENARIO  —  50 Students / 8 Courses                                ║
+  ╚═══════════════════════════════════════════════════════════════╝
+
+  Available Courses:
+    ID  │  Name    │  Seats  
+  ──────┼──────────┼─────────
+    1   │  CS101   │  20     
+    2   │  CS102   │  15     
+    3   │  CS103   │  25     
+    4   │  CS201   │  18     
+    5   │  CS202   │  12     
+    6   │  CS301   │  30     
+    7   │  CS302   │  10     
+    8   │  CS401   │  20     
+
+  Students: 50 total  (10 final-year (HIGH) / 40 normal (LOW))
+
+[21:37:42.733] INFO    Simulation starting: 50 students, 8 courses, max 5 courses/student
+[21:37:42.745] INFO    Registration Manager started | TID: 127597012178752
+[21:37:42.746] SUCCESS Student 2028 | CS103                  | Prio: NORM | Seats Left: 24
+[21:37:42.746] SUCCESS Student 2028 | CS301                  | Prio: NORM | Seats Left: 29
+[21:37:42.746] SUCCESS Student 2013 | CS201                  | Prio: NORM | Seats Left: 16
+[21:37:42.746] SUCCESS Student 2013 | CS302                  | Prio: NORM | Seats Left: 7
+[21:37:42.746] SUCCESS Student 2002 | CS202                  | Prio: HIGH | Seats Left: 11
+[21:37:42.747] SUCCESS Student 2019 | CS302                  | Prio: NORM | Seats Left: 5
+[21:37:42.747] SUCCESS Student 2036 | CS201                  | Prio: NORM | Seats Left: 14
+[21:37:42.746] SUCCESS Student 2046 | CS301                  | Prio: NORM | Seats Left: 28
+[21:37:42.747] SUCCESS Student 2048 | CS201                  | Prio: NORM | Seats Left: 14
+[21:37:42.748] SUCCESS Student 2005 | CS301                  | Prio: HIGH | Seats Left: 26
+[21:37:42.748] SUCCESS Student 2032 | CS103                  | Prio: NORM | Seats Left: 18
+[21:37:42.749] SUCCESS Student 2032 | CS201                  | Prio: NORM | Seats Left: 12
+[21:37:42.747] SUCCESS Student 2045 | CS202                  | Prio: NORM | Seats Left: 10
+[21:37:42.749] SUCCESS Student 2045 | CS103                  | Prio: NORM | Seats Left: 17
+[21:37:42.746] SUCCESS Student 2038 | CS101                  | Prio: NORM | Seats Left: 17
+[21:37:42.750] FAILED  Student 2038 | CS302                  | Prio: NORM | No seats available
+[21:37:42.746] SUCCESS Student 2037 | CS401                  | Prio: NORM | Seats Left: 19
+[21:37:42.750] SUCCESS Student 2037 | CS201                  | Prio: NORM | Seats Left: 11
+[21:37:42.747] SUCCESS Student 2044 | CS102                  | Prio: NORM | Seats Left: 10
+[21:37:42.750] SUCCESS Student 2044 | CS201                  | Prio: NORM | Seats Left: 10
+[21:37:42.750] SUCCESS Student 2044 | CS401                  | Prio: NORM | Seats Left: 9
+[21:37:42.750] SUCCESS Student 2044 | CS103                  | Prio: NORM | Seats Left: 16
+[21:37:42.747] SUCCESS Student 2023 | CS302                  | Prio: NORM | Seats Left: 4
+[21:37:42.746] SUCCESS Student 2040 | CS102                  | Prio: NORM | Seats Left: 14
+[21:37:42.751] SUCCESS Student 2040 | CS401                  | Prio: NORM | Seats Left: 8
+[21:37:42.751] SUCCESS Student 2040 | CS202                  | Prio: NORM | Seats Left: 1
+[21:37:42.751] FAILED  Student 2040 | CS302                  | Prio: NORM | No seats available
+[21:37:42.751] SUCCESS Student 2040 | CS101                  | Prio: NORM | Seats Left: 13
+[21:37:42.747] SUCCESS Student 2042 | CS102                  | Prio: NORM | Seats Left: 10
+[21:37:42.751] SUCCESS Student 2042 | CS401                  | Prio: NORM | Seats Left: 7
+[21:37:42.746] SUCCESS Student 2009 | CS201                  | Prio: HIGH | Seats Left: 16
+[21:37:42.747] SUCCESS Student 2002 | CS401                  | Prio: HIGH | Seats Left: 18
+[21:37:42.752] SUCCESS Student 2002 | CS201                  | Prio: HIGH | Seats Left: 9
+[21:37:42.747] SUCCESS Student 2035 | CS301                  | Prio: NORM | Seats Left: 27
+[21:37:42.752] SUCCESS Student 2035 | CS202                  | Prio: NORM | Seats Left: 0
+[21:37:42.752] SUCCESS Student 2035 | CS101                  | Prio: NORM | Seats Left: 12
+[21:37:42.747] SUCCESS Student 2043 | CS202                  | Prio: NORM | Seats Left: 8
+[21:37:42.753] SUCCESS Student 2043 | CS103                  | Prio: NORM | Seats Left: 15
+[21:37:42.747] SUCCESS Student 2019 | CS101                  | Prio: NORM | Seats Left: 16
+[21:37:42.753] SUCCESS Student 2019 | CS103                  | Prio: NORM | Seats Left: 14
+[21:37:42.753] FAILED  Student 2019 | CS202                  | Prio: NORM | No seats available
+[21:37:42.748] SUCCESS Student 2001 | CS302                  | Prio: HIGH | Seats Left: 2
+[21:37:42.753] SUCCESS Student 2001 | CS401                  | Prio: HIGH | Seats Left: 6
+[21:37:42.753] SUCCESS Student 2001 | CS101                  | Prio: HIGH | Seats Left: 11
+[21:37:42.754] SUCCESS Student 2001 | CS102                  | Prio: HIGH | Seats Left: 6
+[21:37:42.754] SUCCESS Student 2001 | CS103                  | Prio: HIGH | Seats Left: 13
+[21:37:42.748] SUCCESS Student 2008 | CS302                  | Prio: HIGH | Seats Left: 1
+[21:37:42.754] SUCCESS Student 2008 | CS102                  | Prio: HIGH | Seats Left: 5
+[21:37:42.754] SUCCESS Student 2008 | CS301                  | Prio: HIGH | Seats Left: 23
+[21:37:42.754] SUCCESS Student 2008 | CS201                  | Prio: HIGH | Seats Left: 8
+[21:37:42.754] SUCCESS Student 2008 | CS103                  | Prio: HIGH | Seats Left: 12
+[21:37:42.748] SUCCESS Student 2046 | CS401                  | Prio: NORM | Seats Left: 16
+[21:37:42.754] SUCCESS Student 2046 | CS101                  | Prio: NORM | Seats Left: 10
+[21:37:42.748] SUCCESS Student 2048 | CS101                  | Prio: NORM | Seats Left: 15
+[21:37:42.748] SUCCESS Student 2034 | CS302                  | Prio: NORM | Seats Left: 0
+[21:37:42.748] SUCCESS Student 2011 | CS401                  | Prio: NORM | Seats Left: 15
+[21:37:42.755] SUCCESS Student 2011 | CS301                  | Prio: NORM | Seats Left: 22
+[21:37:42.746] SUCCESS Student 2039 | CS101                  | Prio: NORM | Seats Left: 17
+[21:37:42.755] SUCCESS Student 2039 | CS103                  | Prio: NORM | Seats Left: 11
+[21:37:42.755] SUCCESS Student 2039 | CS201                  | Prio: NORM | Seats Left: 7
+[21:37:42.755] SUCCESS Student 2011 | CS103                  | Prio: NORM | Seats Left: 10
+[21:37:42.748] SUCCESS Student 2041 | CS401                  | Prio: NORM | Seats Left: 14
+[21:37:42.756] FAILED  Student 2041 | CS202                  | Prio: NORM | No seats available
+[21:37:42.748] SUCCESS Student 2024 | CS202                  | Prio: NORM | Seats Left: 5
+[21:37:42.748] SUCCESS Student 2003 | CS103                  | Prio: HIGH | Seats Left: 19
+[21:37:42.758] SUCCESS Student 2003 | CS301                  | Prio: HIGH | Seats Left: 21
+[21:37:42.748] SUCCESS Student 2026 | CS103                  | Prio: NORM | Seats Left: 18
+[21:37:42.758] SUCCESS Student 2026 | CS401                  | Prio: NORM | Seats Left: 4
+[21:37:42.746] SUCCESS Student 2049 | CS302                  | Prio: NORM | Seats Left: 6
+[21:37:42.759] SUCCESS Student 2049 | CS101                  | Prio: NORM | Seats Left: 9
+[21:37:42.748] SUCCESS Student 2000 | CS202                  | Prio: HIGH | Seats Left: 2
+[21:37:42.759] SUCCESS Student 2000 | CS301                  | Prio: HIGH | Seats Left: 20
+[21:37:42.748] SUCCESS Student 2020 | CS301                  | Prio: NORM | Seats Left: 25
+[21:37:42.759] SUCCESS Student 2020 | CS103                  | Prio: NORM | Seats Left: 8
+[21:37:42.748] SUCCESS Student 2027 | CS202                  | Prio: NORM | Seats Left: 2
+[21:37:42.760] SUCCESS Student 2027 | CS201                  | Prio: NORM | Seats Left: 6
+[21:37:42.746] SUCCESS Student 2012 | CS102                  | Prio: NORM | Seats Left: 11
+[21:37:42.760] FAILED  Student 2012 | CS202                  | Prio: NORM | No seats available
+[21:37:42.760] SUCCESS Student 2012 | CS101                  | Prio: NORM | Seats Left: 8
+[21:37:42.760] SUCCESS Student 2012 | CS301                  | Prio: NORM | Seats Left: 19
+[21:37:42.746] SUCCESS Student 2047 | CS302                  | Prio: NORM | Seats Left: 6
+[21:37:42.761] SUCCESS Student 2047 | CS401                  | Prio: NORM | Seats Left: 3
+[21:37:42.761] SUCCESS Student 2047 | CS103                  | Prio: NORM | Seats Left: 7
+[21:37:42.746] SUCCESS Student 2010 | CS101                  | Prio: NORM | Seats Left: 17
+[21:37:42.747] SUCCESS Student 2018 | CS103                  | Prio: NORM | Seats Left: 22
+[21:37:42.761] SUCCESS Student 2018 | CS101                  | Prio: NORM | Seats Left: 7
+[21:37:42.761] SUCCESS Student 2018 | CS301                  | Prio: NORM | Seats Left: 18
+[21:37:42.761] FAILED  Student 2018 | CS202                  | Prio: NORM | No seats available
+[21:37:42.747] SUCCESS Student 2021 | CS302                  | Prio: NORM | Seats Left: 3
+[21:37:42.751] SUCCESS Student 2023 | CS102                  | Prio: NORM | Seats Left: 8
+[21:37:42.752] SUCCESS Student 2009 | CS102                  | Prio: HIGH | Seats Left: 7
+[21:37:42.763] SUCCESS Student 2009 | CS103                  | Prio: HIGH | Seats Left: 5
+[21:37:42.747] SUCCESS Student 2006 | CS401                  | Prio: HIGH | Seats Left: 17
+[21:37:42.764] SUCCESS Student 2006 | CS201                  | Prio: HIGH | Seats Left: 5
+[21:37:42.764] FAILED  Student 2006 | CS202                  | Prio: HIGH | No seats available
+[21:37:42.765] SUCCESS Student 2006 | CS103                  | Prio: HIGH | Seats Left: 4
+[21:37:42.748] SUCCESS Student 2014 | CS102                  | Prio: NORM | Seats Left: 9
+[21:37:42.766] SUCCESS Student 2014 | CS401                  | Prio: NORM | Seats Left: 2
+[21:37:42.748] SUCCESS Student 2004 | CS202                  | Prio: HIGH | Seats Left: 6
+[21:37:42.766] SUCCESS Student 2004 | CS103                  | Prio: HIGH | Seats Left: 3
+[21:37:42.767] SUCCESS Student 2004 | CS301                  | Prio: HIGH | Seats Left: 16
+[21:37:42.748] SUCCESS Student 2022 | CS201                  | Prio: NORM | Seats Left: 13
+[21:37:42.767] SUCCESS Student 2022 | CS401                  | Prio: NORM | Seats Left: 1
+[21:37:42.768] SUCCESS Student 2022 | CS102                  | Prio: NORM | Seats Left: 3
+[21:37:42.748] SUCCESS Student 2031 | CS401                  | Prio: NORM | Seats Left: 12
+[21:37:42.769] SUCCESS Student 2031 | CS102                  | Prio: NORM | Seats Left: 2
+[21:37:42.748] SUCCESS Student 2029 | CS101                  | Prio: NORM | Seats Left: 14
+[21:37:42.771] SUCCESS Student 2029 | CS401                  | Prio: NORM | Seats Left: 0
+[21:37:42.771] SUCCESS Student 2029 | CS201                  | Prio: NORM | Seats Left: 4
+[21:37:42.748] SUCCESS Student 2033 | CS401                  | Prio: NORM | Seats Left: 11
+[21:37:42.771] FAILED  Student 2033 | CS202                  | Prio: NORM | No seats available
+[21:37:42.747] SUCCESS Student 2015 | CS202                  | Prio: NORM | Seats Left: 9
+[21:37:42.773] SUCCESS Student 2015 | CS301                  | Prio: NORM | Seats Left: 13
+[21:37:42.773] SUCCESS Student 2015 | CS201                  | Prio: NORM | Seats Left: 3
+[21:37:42.749] SUCCESS Student 2032 | CS301                  | Prio: NORM | Seats Left: 24
+[21:37:42.750] SUCCESS Student 2045 | CS401                  | Prio: NORM | Seats Left: 10
+[21:37:42.750] FAILED  Student 2037 | CS302                  | Prio: NORM | No seats available
+[21:37:42.774] SUCCESS Student 2037 | CS301                  | Prio: NORM | Seats Left: 12
+[21:37:42.774] SUCCESS Student 2037 | CS102                  | Prio: NORM | Seats Left: 1
+[21:37:42.747] SUCCESS Student 2007 | CS103                  | Prio: HIGH | Seats Left: 22
+[21:37:42.774] SUCCESS Student 2007 | CS301                  | Prio: HIGH | Seats Left: 11
+[21:37:42.774] FAILED  Student 2007 | CS202                  | Prio: HIGH | No seats available
+[21:37:42.775] SUCCESS Student 2007 | CS201                  | Prio: HIGH | Seats Left: 2
+[21:37:42.775] SUCCESS Student 2007 | CS102                  | Prio: HIGH | Seats Left: 0
+[21:37:42.746] SUCCESS Student 2016 | CS102                  | Prio: NORM | Seats Left: 12
+[21:37:42.748] SUCCESS Student 2036 | CS202                  | Prio: NORM | Seats Left: 7
+[21:37:42.775] FAILED  Student 2036 | CS102                  | Prio: NORM | No seats available
+[21:37:42.775] SUCCESS Student 2016 | CS301                  | Prio: NORM | Seats Left: 10
+[21:37:42.776] FAILED  Student 2016 | CS202                  | Prio: NORM | No seats available
+[21:37:42.776] SUCCESS Student 2016 | CS101                  | Prio: NORM | Seats Left: 6
+[21:37:42.747] SUCCESS Student 2017 | CS302                  | Prio: NORM | Seats Left: 6
+[21:37:42.766] SUCCESS Student 2006 | CS301                  | Prio: HIGH | Seats Left: 17
+[21:37:42.755] FAILED  Student 2034 | CS202                  | Prio: NORM | No seats available
+[21:37:42.776] FAILED  Student 2034 | CS401                  | Prio: NORM | No seats available
+[21:37:42.776] INFO    - Priority aged to 2 for student 2034
+[21:37:42.758] SUCCESS Student 2024 | CS401                  | Prio: NORM | Seats Left: 5
+[21:37:42.748] SUCCESS Student 2005 | CS202                  | Prio: HIGH | Seats Left: 4
+[21:37:42.776] FAILED  Student 2005 | CS401                  | Prio: HIGH | No seats available
+[21:37:42.777] FAILED  Student 2005 | CS102                  | Prio: HIGH | No seats available
+[21:37:42.777] SUCCESS Student 2005 | CS201                  | Prio: HIGH | Seats Left: 0
+[21:37:42.747] SUCCESS Student 2025 | CS103                  | Prio: NORM | Seats Left: 21
+[21:37:42.777] FAILED  Student 2025 | CS401                  | Prio: NORM | No seats available
+[21:37:42.777] FAILED  Student 2025 | CS201                  | Prio: NORM | No seats available
+[21:37:42.777] INFO    - Priority aged to 2 for student 2025
+[21:37:42.777] FAILED  Student 2025 | CS202                  | Prio: HIGH | No seats available
+[21:37:42.777] SUCCESS Student 2025 | CS101                  | Prio: HIGH | Seats Left: 5
+[21:37:42.762] SUCCESS Student 2010 | CS102                  | Prio: NORM | Seats Left: 4
+[21:37:42.762] SUCCESS Student 2021 | CS103                  | Prio: NORM | Seats Left: 6
+[21:37:42.755] SUCCESS Student 2048 | CS103                  | Prio: NORM | Seats Left: 9
+[21:37:42.779] FAILED  Student 2048 | CS401                  | Prio: NORM | No seats available
+[21:37:42.776] SUCCESS Student 2024 | CS301                  | Prio: NORM | Seats Left: 9
+[21:37:42.776] SUCCESS Student 2034 | CS201                  | Prio: HIGH | Seats Left: 1
+[21:37:42.779] SUCCESS Student 2034 | CS101                  | Prio: HIGH | Seats Left: 4
+[21:37:42.770] SUCCESS Student 2022 | CS301                  | Prio: NORM | Seats Left: 15
+[21:37:42.771] SUCCESS Student 2033 | CS301                  | Prio: NORM | Seats Left: 14
+[21:37:42.778] FAILED  Student 2010 | CS201                  | Prio: NORM | No seats available
+[21:37:42.780] FAILED  Student 2010 | CS202                  | Prio: NORM | No seats available
+[21:37:42.748] SUCCESS Student 2030 | CS401                  | Prio: NORM | Seats Left: 11
+[21:37:42.776] FAILED  Student 2017 | CS202                  | Prio: NORM | No seats available
+[21:37:42.780] FAILED  Student 2017 | CS401                  | Prio: NORM | No seats available
+[21:37:42.780] FAILED  Student 2030 | CS202                  | Prio: NORM | No seats available
+[21:37:42.780] SUCCESS Student 2030 | CS101                  | Prio: NORM | Seats Left: 3
+[21:37:42.781] FAILED  Student 2030 | CS201                  | Prio: NORM | No seats available
+[21:37:42.781] INFO    - Priority aged to 2 for student 2030
+[21:37:42.780] INFO    - Priority aged to 2 for student 2010
+[21:37:42.781] SUCCESS Student 2030 | CS103                  | Prio: HIGH | Seats Left: 2
+[21:37:42.781] FAILED  Student 2010 | CS302                  | Prio: HIGH | No seats available
+[21:37:42.783] INFO    All student threads joined. Signalling manager to terminate.
+[21:37:42.783] INFO    Registration Manager: queue empty and all students done.
+Exiting.
+
+  +------------------------------------------------------------------+
+  |             FINAL REGISTRATION SUMMARY                          |
+  +------------------------------------------------------------------+
+  ID   | Course Name                    | Total | Registered | Left | Fill%
+  +------------------------------------------------------------------+
+  1    | CS101                          |    20 |         17 |    3 | 85%
+  2    | CS102                          |    15 |         15 |    0 | 100%
+  3    | CS103                          |    25 |         23 |    2 | 92%
+  4    | CS201                          |    18 |         18 |    0 | 100%
+  5    | CS202                          |    12 |         12 |    0 | 100%
+  6    | CS301                          |    30 |         21 |    9 | 70%
+  7    | CS302                          |    10 |         10 |    0 | 100%
+  8    | CS401                          |    20 |         20 |    0 | 100%
+  +------------------------------------------------------------------+
+  TOTALS: Capacity=150      Registered=136      Available=14
+  +------------------------------------------------------------------+
+
+  +----------------------------------------------------+
+  |        REGISTRATION STATISTICS                    |
+  +----------------------------------------------------+
+  Total Students         : 50
+  Final-Year (HIGH-PRI) : 10
+  Normal   (LOW-PRI )    : 40
+  Total Requests         : 163
+  Successful             : 136
+  Failed                 : 27
+  Success Rate           : 83.4             %
+  +----------------------------------------------------+
+
+  +--------------------------------------------------------------+
+  |                   PRIORITY ANALYSIS                        |
+  +--------------------------------------------------------------+
+  FINAL-YEAR (HIGH) | Requests:   44 | Success:   38 | Rate: 86.4%
+  NORMAL    (LOW )  | Requests:  119 | Success:   98 | Rate: 82.4%
+  +--------------------------------------------------------------+
+
+╔══════════════════════════════════════════════════════╗
+║          CORRECTNESS VERIFICATION                  ║
+╚══════════════════════════════════════════════════════╝
+  ✓ Seat counts non-negative and consistent for all courses
+  ✓ No student enrolled in the same course twice
+  ✓ Deadlock-free: each request holds at most one mutex at a time
+  ✓ All 50 threads created, ran concurrently, and joined cleanly
+  ✓ Starvation prevention: priority aging active (threshold = 2 failed attempts)
+
+  Log saved to: registration.log

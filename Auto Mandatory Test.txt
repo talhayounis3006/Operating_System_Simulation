@@ -1,0 +1,24 @@
+[21:28:43.408] INFO    Simulation starting: 10 students, 3 courses, max 5 courses/student
+[21:28:43.418] INFO    Registration Manager started | TID: 127597012178752
+[21:28:43.419] SUCCESS Student 1009 | CS102                  | Prio: NORM | Seats Left: 0
+[21:28:43.419] SUCCESS Student 1009 | CS101                  | Prio: NORM | Seats Left: 1
+[21:28:43.419] FAILED  Student 1001 | CS102                  | Prio: HIGH | No seats available
+[21:28:43.419] FAILED  Student 1001 | CS103                  | Prio: HIGH | No seats available
+[21:28:43.419] SUCCESS Student 1007 | CS101                  | Prio: NORM | Seats Left: 0
+[21:28:43.420] FAILED  Student 1007 | CS103                  | Prio: NORM | No seats available
+[21:28:43.420] FAILED  Student 1000 | CS103                  | Prio: HIGH | No seats available
+[21:28:43.420] FAILED  Student 1000 | CS102                  | Prio: HIGH | No seats available
+[21:28:43.419] SUCCESS Student 1005 | CS103                  | Prio: NORM | Seats Left: 1
+[21:28:43.420] FAILED  Student 1005 | CS101                  | Prio: NORM | No seats available
+[21:28:43.419] FAILED  Student 1006 | CS101                  | Prio: NORM | No seats available
+[21:28:43.420] FAILED  Student 1006 | CS102                  | Prio: NORM | No seats available
+[21:28:43.419] FAILED  Student 1004 | CS101                  | Prio: NORM | No seats available
+[21:28:43.420] FAILED  Student 1004 | CS103                  | Prio: NORM | No seats available
+[21:28:43.419] SUCCESS Student 1002 | CS103                  | Prio: HIGH | Seats Left: 0
+[21:28:43.420] FAILED  Student 1002 | CS102                  | Prio: HIGH | No seats available
+[21:28:43.419] FAILED  Student 1003 | CS101                  | Prio: NORM | No seats available
+[21:28:43.419] SUCCESS Student 1008 | CS103                  | Prio: NORM | Seats Left: 2
+[21:28:43.420] FAILED  Student 1008 | CS102                  | Prio: NORM | No seats available
+[21:28:43.420] FAILED  Student 1003 | CS102                  | Prio: NORM | No seats available
+[21:28:43.421] INFO    All student threads joined. Signalling manager to terminate.
+[21:28:43.421] INFO    Registration Manager: queue empty and all students done.
